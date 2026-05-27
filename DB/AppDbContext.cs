@@ -7,5 +7,7 @@ public class AppDbContext : DbContext
     }
 
     public DbSet<User> Users { get; set; }
+    public DbSet<Book> Books { get; set; }
+    public DbSet<TodoApi.UserLike> UserLikes { get; set; }
 }
 

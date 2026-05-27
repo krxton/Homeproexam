@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 
+
 namespace TodoApi.Controllers;
 
 [ApiController]
@@ -33,5 +34,28 @@ public class UserController : ControllerBase
         }
         return Ok(new { message = "Loginสำเร็จแล้ว!", data = user });
 
+    }
+
+    [HttpPost("like")]
+    public async Task<IActionResult> LikeBook([FromBody] UserLike likeDto)
+    {
+        var userExists = await _context.Users.AnyAsync(u => u.id == likeDto.user_id);
+        if (!userExists)
+        {
+            return BadRequest(new { message = "ไม่พบผู้ใช้งานนี้ในระบบ" });
+        }
+
+        var alreadyLiked = await _context.UserLikes
+            .AnyAsync(l => l.user_id == likeDto.user_id && l.book_id == likeDto.book_id);
+            
+        if (alreadyLiked)
+        {
+            return BadRequest(new { message = "คุณเคยถูกใจหนังสือเล่มนี้ไปแล้ว!" });
+        }
+
+        _context.UserLikes.Add(likeDto);
+        await _context.SaveChangesAsync();
+
+        return Ok(new { message = "บันทึกการชอบหนังสือสำเร็จแล้ว!" });
     }
 }
