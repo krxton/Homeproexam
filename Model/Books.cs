@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 public class Book
 {
     [Key] 
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int id { get; set; }
 
     [Required]

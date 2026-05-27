@@ -28,6 +28,7 @@ public class BookController : ControllerBase
     public async Task<IActionResult> GetAll()
     {
         var books = await _context.Books.ToListAsync();
+        books = books.OrderBy(b => b.name).ToList();
         return Ok(books);
     }
 }
