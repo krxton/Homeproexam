@@ -2659,11 +2659,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/krxtonmac/Desktop/New/TodoApi/TodoApi.csproj",
+      "projectUniqueName": "/Users/krxtonmac/Desktop/HomeProTestExam/HomeproExam/TodoApi.csproj",
       "projectName": "TodoApi",
-      "projectPath": "/Users/krxtonmac/Desktop/New/TodoApi/TodoApi.csproj",
+      "projectPath": "/Users/krxtonmac/Desktop/HomeProTestExam/HomeproExam/TodoApi.csproj",
       "packagesPath": "/Users/krxtonmac/.nuget/packages/",
-      "outputPath": "/Users/krxtonmac/Desktop/New/TodoApi/obj/",
+      "outputPath": "/Users/krxtonmac/Desktop/HomeProTestExam/HomeproExam/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/krxtonmac/.nuget/NuGet/NuGet.Config"
